@@ -37,7 +37,7 @@
 
 | | Performance | Accessibility | Best Practices | SEO | Отчёт |
 |---|---|---|---|---|---|
-| Desktop | 91 | 95 | 92 | 100 | [открыть](https://googlechrome.github.io/lighthouse/viewer/?gist=9f630b1c38abca6a45c4e4d3320fc0bf) |
-| Mobile | 92 | 95 | 92 | 100 | [открыть](https://googlechrome.github.io/lighthouse/viewer/?gist=c549c00b62c04668322a792ef336f8ce) |
+| Desktop | 98 | 95 | 96 | 100 | [открыть](https://googlechrome.github.io/lighthouse/viewer/?gist=686b1f4a18c299e29d52c7342f4563c3) |
+| Mobile | 92 | 95 | 96 | 100 | [открыть](https://googlechrome.github.io/lighthouse/viewer/?gist=550faee63a78e4a115d68f9815876c26) |
 
 
