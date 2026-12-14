@@ -31,4 +31,11 @@
 - Template
 - Работа с DOM
 
+## Производительность
 
+Замер Lighthouse, декабрь 2026:
+
+| | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| Desktop | 87 | 95 | 92 | 100 |
+| Mobile | 83 | 95 | 92 | 100 |
