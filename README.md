@@ -35,7 +35,9 @@
 
 Замер Lighthouse, декабрь 2026:
 
-| | Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|---|
-| Desktop | 87 | 95 | 92 | 100 |
-| Mobile | 83 | 95 | 92 | 100 |
+| | Performance | Accessibility | Best Practices | SEO | Отчёт |
+|---|---|---|---|---|---|
+| Desktop | 91 | 95 | 92 | 100 | [открыть](https://googlechrome.github.io/lighthouse/viewer/?gist=9f630b1c38abca6a45c4e4d3320fc0bf) |
+| Mobile | 92 | 95 | 92 | 100 | [открыть](https://googlechrome.github.io/lighthouse/viewer/?gist=c549c00b62c04668322a792ef336f8ce) |
+
+
