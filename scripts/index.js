@@ -1,5 +1,6 @@
 import { initialCards, validationConfig } from "./constants.js";
 import { enableValidation, resetValidation } from "./validate.js";
+import { Card } from "./Card.js";
 
 const editProfileButton = document.querySelector(".profile__edit-btn");
 const addCardButton = document.querySelector(".profile__add-btn");
@@ -20,7 +21,6 @@ const formCardPopup = addCardPopup.querySelector(".popup__container");
 const inputNameCard = addCardPopup.querySelector("#card-name");
 const inputLinkCard = addCardPopup.querySelector("#card-link");
 const cardsContainer = document.querySelector(".elements__items");
-const cardTemplate = document.querySelector("#card").content;
 const fullImagePopup = document.querySelector("#image-full");
 const fullImage = fullImagePopup.querySelector(".popup__full-image");
 const captionImage = fullImagePopup.querySelector(".popup__caption");
@@ -73,31 +73,12 @@ function openAddCardForm() {
   openPopup(addCardPopup);
 }
 
-function likeCard(evt) {
-  evt.target.classList.toggle("card__like-btn_active");
+initialCards.forEach(item => {
+  const card = new Card (item, '#card');
+  const cardElement = card.generateCard();
+  cardsContainer.append(cardElement);
 }
-
-function deleteCard(evt) {
-  evt.target.closest(".elements__item").remove();
-}
-
-function createCard({ name, link }) {
-  const card = cardTemplate.querySelector(".elements__item").cloneNode(true);
-  const cardImg = card.querySelector(".card__img");
-  cardImg.alt = name;
-  cardImg.src = link;
-  card.querySelector(".card__name").textContent = name;
-
-  const likeButton = card.querySelector(".card__like-btn");
-  likeButton.addEventListener("click", likeCard);
-
-  const deleteCardButton = card.querySelector(".card__delete-btn");
-  deleteCardButton.addEventListener("click", deleteCard);
-
-  cardImg.addEventListener("click", () => openFullImagePopup(cardImg));
-
-  return card;
-}
+)
 
 //Добавление новой карточки
 
@@ -109,19 +90,6 @@ function handleNewCardSubmit(evt) {
   closePopup(addCardPopup);
 }
 
-//======================Full image====================//
-
-function openFullImagePopup(image) {
-  const imageAlt = image.alt;
-  fullImage.src = image.src;
-  fullImage.alt = imageAlt;
-  captionImage.textContent = imageAlt;
-  openPopup(fullImagePopup);
-}
-
-initialCards.forEach((cardData) => {
-  cardsContainer.append(createCard(cardData));
-});
 
 //======================Закрытие кликом на любом месте==============//
 
@@ -152,3 +120,5 @@ popups.forEach((popup) => {
 });
 
 enableValidation(validationConfig);
+
+export {openPopup, fullImage, captionImage, fullImagePopup};
