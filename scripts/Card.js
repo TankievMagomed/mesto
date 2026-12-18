@@ -15,16 +15,17 @@ class Card {
     return cardElement;
   }
 
-  _likeCard(evt) {
-    evt.target.classList.toggle("card__like-btn_active");
+  _likeCard() {
+    this._likeButton.classList.toggle("card__like-btn_active");
   }
 
   _deleteCard() {
     this._element.remove();
+    this._element = null;
   }
 
   _setEventListeners() {
-    this._likeButton.addEventListener("click", (evt) => this._likeCard(evt));
+    this._likeButton.addEventListener("click", () => this._likeCard());
     this._deleteButton.addEventListener("click", () => this._deleteCard());
     this._cardImage.addEventListener("click", () =>
       this._handleCardClick(this._title, this._image),
