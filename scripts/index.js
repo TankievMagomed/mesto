@@ -1,6 +1,6 @@
 import { initialCards, validationConfig } from "./constants.js";
-import { enableValidation, resetValidation } from "./validate.js";
 import { Card } from "./Card.js";
+import { FormValidator } from "./FormValidator.js";
 
 const editProfileButton = document.querySelector(".profile__edit-btn");
 const addCardButton = document.querySelector(".profile__add-btn");
@@ -16,6 +16,7 @@ const profileName = profileSection.querySelector(".profile__name");
 const profileDescription = profileSection.querySelector(
   ".profile__description",
 );
+const cardTemplateSelector = "#card";
 const addCardPopup = document.querySelector("#card-form");
 const formCardPopup = addCardPopup.querySelector(".popup__container");
 const inputNameCard = addCardPopup.querySelector("#card-name");
@@ -27,6 +28,24 @@ const captionImage = fullImagePopup.querySelector(".popup__caption");
 const popups = document.querySelectorAll(".popup");
 
 const escapeKey = "Escape";
+
+//======================Закрытие кликом на любом месте==============//
+
+function closePopupByOverlay(evt) {
+  const popupActive = evt.target;
+  if (popupActive === evt.currentTarget) {
+    closePopup(popupActive);
+  }
+}
+
+//======================Закрытие на Escape==============//
+
+function closePopupByEscape(evt) {
+  if (evt.key === escapeKey) {
+    const popupActive = document.querySelector(".popup_opened");
+    closePopup(popupActive);
+  }
+}
 
 //Функции открытия и закрытия попапов
 
@@ -52,7 +71,7 @@ closeButtons.forEach((button) => {
 function openProfileForm() {
   inputNameProfile.value = profileName.textContent;
   inputDescriptionProfile.value = profileDescription.textContent;
-  resetValidation(formProfilePopup, validationConfig);
+  profileFormValidator.resetValidation();
   openPopup(editProfilePopup);
 }
 
@@ -61,7 +80,6 @@ function handleProfileFormSubmit(evt) {
   evt.preventDefault();
   profileName.textContent = inputNameProfile.value;
   profileDescription.textContent = inputDescriptionProfile.value;
-
   closePopup(editProfilePopup);
 }
 
@@ -69,16 +87,26 @@ function handleProfileFormSubmit(evt) {
 
 function openAddCardForm() {
   formCardPopup.reset();
-  resetValidation(formCardPopup, validationConfig);
+  cardFormValidator.resetValidation();
   openPopup(addCardPopup);
 }
 
-initialCards.forEach(item => {
-  const card = new Card (item, '#card');
+function createCard(data) {
+  const card = new Card(data, cardTemplateSelector, openFullImagePopup);
   const cardElement = card.generateCard();
-  cardsContainer.append(cardElement);
+  return cardElement;
 }
-)
+
+function openFullImagePopup(name, link) {
+  fullImage.src = link;
+  fullImage.alt = name;
+  captionImage.textContent = name;
+  openPopup(fullImagePopup);
+}
+
+initialCards.forEach((item) => {
+  cardsContainer.append(createCard(item));
+});
 
 //Добавление новой карточки
 
@@ -88,25 +116,6 @@ function handleNewCardSubmit(evt) {
     createCard({ name: inputNameCard.value, link: inputLinkCard.value }),
   );
   closePopup(addCardPopup);
-}
-
-
-//======================Закрытие кликом на любом месте==============//
-
-function closePopupByOverlay(evt) {
-  const popupActive = evt.target;
-  if (popupActive === evt.currentTarget) {
-    closePopup(popupActive);
-  }
-}
-
-//======================Закрытие на Escape==============//
-
-function closePopupByEscape(evt) {
-  if (evt.key === escapeKey) {
-    const popupActive = document.querySelector(".popup_opened");
-    closePopup(popupActive);
-  }
 }
 
 //=========================Слушатели=================//
@@ -119,6 +128,14 @@ popups.forEach((popup) => {
   popup.addEventListener("mousedown", closePopupByOverlay);
 });
 
-enableValidation(validationConfig);
+//============Form Validate===========//
+const profileFormValidator = new FormValidator(
+  validationConfig,
+  formProfilePopup,
+);
 
-export {openPopup, fullImage, captionImage, fullImagePopup};
+profileFormValidator.enableValidation();
+
+const cardFormValidator = new FormValidator(validationConfig, formCardPopup);
+
+cardFormValidator.enableValidation();
